@@ -11,6 +11,10 @@ def main_game():
         number_of_men = int(input("Choose number of men again: "))
     if gamemode == 1:
         player_vs_player(number_of_men)
+    elif gamemode == 2:
+        player_vs_random(number_of_men)
+    elif gamemode == 3:
+        player_vs_AI(number_of_men)
     else:
         print("Invalid number of man.")
 
@@ -149,11 +153,14 @@ def player_vs_player(number_of_men):
         else:
             player = "1"
             opponent = "2"
-    print("Wyszlo z petli co jest")
+    if game._board.count(player) == 2:
+        print(f'Player {player} won')
+    else:
+        print(f'Player {opponent} won')
 
 
 def player_vs_random():
-    pass
+    print("This gamemode is not developed yet")
 
 
 def player_vs_AI():
