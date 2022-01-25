@@ -73,37 +73,49 @@ def player_vs_player(number_of_men):
             try:
                 if game._board.count(player) > 3:
                     print("No flight mode")
-                    position_from = int(input(f'Player {player} move from what position:'))
-                    position_to = int(input(f'Player {player} to what position: '))
-                    if game.can_move(player, position_from, position_to) is True:
+                    position_from = int(input(
+                        f'Player {player} move from what position:'))
+                    position_to = int(input(
+                        f'Player {player} to what position: '))
+                    if game.can_move(
+                            player, position_from, position_to) is True:
                         game.move(position_from, position_to)
                         if game.is_mill(position_to, player) is False:
                             game.print_board()
                             move_finished = True
                         else:
                             while move_finished is False:
-                                if game.is_any_not_in_mill(opponent) is True:
-                                    position = int(input('Type position to remove'))
-                                    if game.is_mill(position, opponent) is False:
-                                        game._board[position] = "o"
-                                        game.print_board()
-                                        move_finished = True
+                                try:
+                                    if game.is_any_not_in_mill(
+                                            opponent) is True:
+                                        position = int(input(
+                                            'Type position to remove'))
+                                        if game.is_mill(
+                                                position, opponent) is False:
+                                            game._board[position] = "o"
+                                            game.print_board()
+                                            move_finished = True
+                                        else:
+                                            print("Invalid position")
                                     else:
-                                        print("Invalid position")
-                                else:
-                                    position = int(input('Type position to remove'))
-                                    if game.is_player(position, opponent):
-                                        game._board[position] = "o"
-                                        game.print_board()
-                                        move_finished = True
-                                    else:
-                                        print("Invalid field")
+                                        position = int(input(
+                                            'Type position to remove'))
+                                        if game.is_player(position, opponent):
+                                            game._board[position] = "o"
+                                            game.print_board()
+                                            move_finished = True
+                                        else:
+                                            print("Invalid field")
+                                except Exception:
+                                    print("Something went wrong")
                     else:
                         print("Choose different positions")
                 else:
                     print("Flight mode on for current player")
-                    position_from = int(input(f'Player {player} move from what position:'))
-                    position_to = int(input(f'Player {player} to what position: '))
+                    position_from = int(input(
+                        f'Player {player} move from what position:'))
+                    position_to = int(
+                        input(f'Player {player} to what position: '))
                     game.move(position_from, position_to)
                     if game.is_mill(position_to, player) is False:
                         game.print_board()
@@ -111,7 +123,8 @@ def player_vs_player(number_of_men):
                     else:
                         while move_finished is False:
                             if game.is_any_not_in_mill(opponent) is True:
-                                position = int(input('Type position to remove'))
+                                position = int(input(
+                                    'Type position to remove'))
                                 if game.is_mill(position, opponent) is False:
                                     game._board[position] = "o"
                                     game.print_board()
@@ -119,7 +132,8 @@ def player_vs_player(number_of_men):
                                 else:
                                     print("Invalid position")
                             else:
-                                position = int(input('Type position to remove'))
+                                position = int(input(
+                                    'Type position to remove'))
                                 if game.is_player(position, opponent):
                                     game._board[position] = "o"
                                     game.print_board()
