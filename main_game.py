@@ -159,12 +159,12 @@ def player_vs_player(number_of_men):
         print(f'Player {opponent} won')
 
 
-def player_vs_random():
+def player_vs_random(number_of_men):
     print("This gamemode is not developed yet")
 
 
-def player_vs_AI():
-    pass
+def player_vs_AI(number_of_men):
+    print("This gamemode is not devveloped yet")
 
 
 if __name__ == "__main__":
