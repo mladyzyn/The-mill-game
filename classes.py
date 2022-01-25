@@ -1,7 +1,19 @@
-from numpy import False_
 from board_early_prints import three_men_board_print, six_men_board_print
 from board_early_prints import nine_men_board_print, twelve_men_board_print
-from board_data import three_man_board_data
+from board_data import nine_man_board_data, six_man_board_data
+from board_data import three_man_board_data, twelve_man_board_data
+
+
+class InvalidPlayerError(Exception):
+    pass
+
+
+class InvalidBoardError(Exception):
+    pass
+
+
+class InvalidFieldError(Exception):
+    pass
 
 
 class Board:
@@ -15,56 +27,107 @@ class Board:
         elif self._number_of_men == 6:
             self._board_template = [i for i in range(16)]
             self._board = ["o" for i in range(16)]
-        elif self._number_of_men == 9 or self._number_of_men == 12:
+            self._adjacent = six_man_board_data()[0]
+            self._triples = six_man_board_data()[1]
+        elif self._number_of_men == 9:
             self._board_template = [i for i in range(24)]
             self._board = ["o" for i in range(24)]
+            self._adjacent = nine_man_board_data()[0]
+            self._triples = nine_man_board_data()[1]
+        elif self._number_of_men == 12:
+            self._board_template = [i for i in range(24)]
+            self._board = ["o" for i in range(24)]
+            self._adjacent = twelve_man_board_data()[0]
+            self._triples = twelve_man_board_data()[1]
+        else:
+            raise InvalidBoardError
 
     def get_men(self):
         return self._number_of_men
 
-    #function that shows board as a list instead of string
+    # function that shows board as a list instead of string
     def get_board_data(self):
         return self._board
-    
-    #function to check whether given player has mill on given position
+
+    # function to check whether given player has mill on given position
     def is_mill(self, position, player):
         n1 = 0
+        player = str(player)
+        if player not in ["1", "2"]:
+            raise InvalidPlayerError
+
         for possible_mill in self._triples:
             if n1 == 3:
                 return True
             if position in possible_mill:
                 for element in possible_mill:
-                    if self.isplayer(element, player):
+                    if self.is_player(element, player):
                         n1 += 1
                     else:
                         n1 = 0
         return False
-    
-    def can_move(self, player, position_from, position_to):
-        if self._board[position_from] == player and self._board[position_to] == "o":
+
+    def is_any_not_in_mill(self, player):
+        for spot in self._board:
+            if spot is player:
+                if self.is_mill(spot, player) is False:
+                    return True
+        return False
+
+    def can_place(self, position):
+        if self._board[position] == "o":
             return True
         else:
             return False
 
-    def is_adjacent(self):
-        pass
+    def place(self, position, player):
+        if self.can_place(position) is True:
+            self._board[position] = player
+        else:
+            raise InvalidFieldError
+
+    def can_move(self, player, position_from, pos_to):
+        if self._board[position_from] == player and self._board[pos_to] == "o":
+            return True
+        else:
+            return False
+
+    def move(self, position_from, position_to):
+        self._board[position_to] = self._board[position_from]
+        self._board[position_from] = "o"
+
+    def is_adjacent(self, position1, position2):
+        if {position1, position2} in self._adjacent:
+            return True
+        else:
+            return False
 
     def check_winner(self):
         pass
 
-#method to chcek whether position is empty or occupied by a player
+# method to chcek whether position is empty or occupied by a player
     def check_position(self, position):
+        "method that returns what is on given position"
         return self._board[position]
 
-#method to check whether player is on given position    
     def is_player(self, position, player):
+        "method to check if given player is on given position"
         if self._board[position] == player:
             return True
         else:
             return False
 
-#method to print current board
+    def possible_moves_phase_one(self):
+        "method that returns list of possible moves in phase one"
+        possible_moves = []
+        for number in range(len(self._board)):
+            if self._board[number] == "o":
+                possible_moves.append[number]
+        return possible_moves
+
+# method to print current board
     def print_board(self):
+        "method to print board"
         if self._number_of_men == 3:
             three_men_board_print(self._board)
         elif self._number_of_men == 6:
@@ -74,8 +137,10 @@ class Board:
         elif self._number_of_men == 12:
             twelve_men_board_print(self._board)
 
-#method to print board template(numeration)
     def print_board_template(self):
+        """
+        method to print board template(numeration)
+        """
         if self._number_of_men == 3:
             three_men_board_print(self._board_template)
         elif self._number_of_men == 6:
@@ -84,6 +149,7 @@ class Board:
             nine_men_board_print(self._board_template)
         elif self._number_of_men == 12:
             twelve_men_board_print(self._board_template)
+
 
 if __name__ == "__main__":
     print("main")
