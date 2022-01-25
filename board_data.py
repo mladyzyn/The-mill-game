@@ -126,7 +126,7 @@ def nine_man_board_data():
 
 
 def twelve_man_board_data():
-    doubles, triples = nine_man_board_data
+    doubles, triples = nine_man_board_data()
     add_to_pairs = [
         {0, 3},
         {3, 6},
