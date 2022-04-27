@@ -165,6 +165,24 @@ class Board:
                 possible_moves.append[number]
         return possible_moves
 
+    def possible_moves_phase_two(self, player):
+        possible_moves_from = []
+        for number in range(len(self._board)):
+            if self._board[number] == player:
+                possible_moves_from.append(number)
+        possible_moves = []
+        for number_from in possible_moves_from:
+            for number_to in self.possible_moves_phase_one():
+                if {number_from, number_to} in self._adjacent:
+                    possible_moves.append((number_from, number_to))
+        return possible_moves
+
+    def is_any_move_possible(self, player):
+        if len(self.possible_moves_phase_two(player)) > 0:
+            return True
+        else:
+            return False
+
     def empty_field(self, position):
         self._board[position] = "o"
 
