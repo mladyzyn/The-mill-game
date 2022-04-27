@@ -73,6 +73,7 @@ class Board:
                 pass
         return False
 
+    # fucntion to check if certain player has any non-mill fields
     def is_any_not_in_mill(self, player):
         for spot in self._board:
             if spot is player:
@@ -80,18 +81,24 @@ class Board:
                     return True
         return False
 
+    # function to check whether placing in phase 1 would be possible
     def can_place(self, position):
         if self._board[position] == "o":
             return True
         else:
             return False
 
+    # function to place in phase 1 if possible
     def place_if_can(self, position, player):
         if self.can_place(position) is True:
             self._board[position] = player
         else:
             raise InvalidFieldError
 
+    # function to remove after forming a mill
+    # allows to remove fields from the mill
+    # if its the only possible way
+    # else doesnt allow it
     def remove(self, field, oponent):
         if self.check_position(field) == oponent:
             if not self.is_mill(field, oponent):
@@ -107,6 +114,7 @@ class Board:
         else:
             raise InvalidFieldError
 
+    # function to move in phase 2 if possible
     def move(self, player, position_from, pos_to):
         if not self._board[position_from] == player:
             raise InvalidPlayerError
@@ -120,42 +128,51 @@ class Board:
             else:
                 raise InvalidMoveError
 
+    # function to force move in phase 2
     def sudo_move(self, position_from, position_to):
         self._board[position_to] = self._board[position_from]
         self._board[position_from] = "o"
 
+    # function to chceck whether
+    # player has flight mode
     def can_flight(self, player):
         if self._board.count(player) == 3:
             return True
         else:
             return False
 
+    # function to chceck whether phase 2 is in progress
     def is_p2_in_the_process(self):
         if self._board.count("1") >= 3 and self._board.count("2") >= 3:
             return True
         else:
             return False
 
+    # function to chceck whether 2 positions are adjacent
     def is_adjacent(self, position1, position2):
         if {position1, position2} in self._adjacent:
             return True
         else:
             return False
 
+    # useless function
     def check_winner(self):
         pass
 
-# method to chcek whether position is empty or occupied by a player
+    # function to chcek whether position is empty or occupied by a player
     def check_position(self, position):
         "method that returns what is on given position"
         return self._board[position]
 
+    # function to check whether given player is on given position
     def is_player(self, position, player):
         "method to check if given player is on given position"
         if self._board[position] == player:
             return True
         else:
             return False
+    # function to show remaining possible moves for phase 1(placing)
+    # or possible moves for removing
 
     def possible_moves_phase_one(self, field="o"):
         "method that returns list of possible moves in phase one"
@@ -164,6 +181,20 @@ class Board:
             if self._board[number] == field:
                 possible_moves.append(number)
         return possible_moves
+
+    def possible_moves_removal(self, player_to_remove):
+        possible_moves = []
+        for number in range(len(self._board)):
+            if self._board[number] == player_to_remove:
+                possible_moves.append(number)
+        possible_non_mill_moves = []
+        for number in possible_moves:
+            if self.is_mill(number, player_to_remove) is False:
+                possible_non_mill_moves.append(number)
+        if len(possible_non_mill_moves) == 0:
+            return possible_moves
+        else:
+            return possible_non_mill_moves
 
     def possible_moves_phase_two(self, player):
         possible_moves_from = []
