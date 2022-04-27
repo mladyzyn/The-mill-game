@@ -87,7 +87,16 @@ class Board:
             raise InvalidFieldError
 
     def can_move(self, player, position_from, pos_to):
-        if self._board[position_from] == player and self._board[pos_to] == "o":
+        if ((self._board[position_from] == player) and
+           (self._board[pos_to] == "o") and
+           (self.is_adjacent(position_from, pos_to))):
+            return True
+        else:
+            return False
+
+    def can_flight(self, player, position_from, pos_to):
+        if ((self._board[position_from] == player) and
+           (self._board[pos_to] == "o")):
             return True
         else:
             return False
@@ -124,6 +133,9 @@ class Board:
             if self._board[number] == "o":
                 possible_moves.append[number]
         return possible_moves
+
+    def empty_field(self, position):
+        self._board[position] = "o"
 
 # method to print current board
     def print_board(self):

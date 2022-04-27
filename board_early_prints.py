@@ -54,4 +54,4 @@ def six_men_board_print(board):
 
 
 if __name__ == "__main__":
-    nine_men_board_print(board=["o" for i in range(243)])
+    twelve_men_board_print(board=["o" for i in range(243)])
