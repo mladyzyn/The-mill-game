@@ -8,6 +8,10 @@ class InvalidPlayerError(Exception):
     pass
 
 
+class InvalidMoveError(Exception):
+    pass
+
+
 class InvalidBoardError(Exception):
     pass
 
@@ -65,6 +69,8 @@ class Board:
                         n1 += 1
                     else:
                         n1 = 0
+            else:
+                pass
         return False
 
     def is_any_not_in_mill(self, player):
@@ -80,30 +86,55 @@ class Board:
         else:
             return False
 
-    def place(self, position, player):
+    def place_if_can(self, position, player):
         if self.can_place(position) is True:
             self._board[position] = player
         else:
             raise InvalidFieldError
 
-    def can_move(self, player, position_from, pos_to):
-        if ((self._board[position_from] == player) and
-           (self._board[pos_to] == "o") and
-           (self.is_adjacent(position_from, pos_to))):
-            return True
+    def remove(self, field, oponent):
+        if self.check_position(field) == oponent:
+            if not self.is_mill(field, oponent):
+                self.empty_field(field)
+            else:
+                if not self.is_any_not_in_mill(oponent):
+                    self.empty_field(field)
+                else:
+                    if self.is_mill(field, oponent):
+                        raise InvalidFieldError
+                    else:
+                        self.empty_field(field)
         else:
-            return False
+            raise InvalidFieldError
 
-    def can_flight(self, player, position_from, pos_to):
-        if ((self._board[position_from] == player) and
-           (self._board[pos_to] == "o")):
-            return True
+    def move(self, player, position_from, pos_to):
+        if not self._board[position_from] == player:
+            raise InvalidPlayerError
+        if not self._board[pos_to] == "o":
+            raise InvalidFieldError
+        if self.can_flight(player):
+            self.sudo_move(position_from, pos_to)
         else:
-            return False
+            if self.is_adjacent(position_from, pos_to):
+                self.sudo_move(position_from, pos_to)
+            else:
+                raise InvalidMoveError
 
-    def move(self, position_from, position_to):
+    def sudo_move(self, position_from, position_to):
         self._board[position_to] = self._board[position_from]
         self._board[position_from] = "o"
+
+    def can_flight(self, player):
+        if self._board.count(player) == 3:
+            return True
+        else:
+            return False
+
+    def is_p2_in_the_process(self):
+        if self._board.count("1") >= 3 and self._board.count("2") >= 3:
+            return True
+        else:
+            return False
 
     def is_adjacent(self, position1, position2):
         if {position1, position2} in self._adjacent:
