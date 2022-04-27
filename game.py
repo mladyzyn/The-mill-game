@@ -237,11 +237,13 @@ def player_vs_random(number_of_men):
                 while move_finished is False:
                     # Try to remove given position
                     print(f"Player {player} removes")
-                    position = int(choice(game.possible_moves_phase_one("1")))
+                    position = int(choice
+                                   (game.possible_moves_removal("1")))
                     game.remove(position, opponent)
                     # If evverything went okay finish move and print
                     move_finished = True
                     game.print_board()
+                    # Mistakes cant happen since it looks at only possible
         player, opponent = opponent, player
     print(f'Player {opponent} won')
     return
