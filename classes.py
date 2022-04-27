@@ -157,12 +157,12 @@ class Board:
         else:
             return False
 
-    def possible_moves_phase_one(self):
+    def possible_moves_phase_one(self, field="o"):
         "method that returns list of possible moves in phase one"
         possible_moves = []
         for number in range(len(self._board)):
-            if self._board[number] == "o":
-                possible_moves.append[number]
+            if self._board[number] == field:
+                possible_moves.append(number)
         return possible_moves
 
     def possible_moves_phase_two(self, player):
@@ -172,7 +172,9 @@ class Board:
                 possible_moves_from.append(number)
         possible_moves = []
         for number_from in possible_moves_from:
+            number_from = int(number_from)
             for number_to in self.possible_moves_phase_one():
+                number_to = int(number_to)
                 if {number_from, number_to} in self._adjacent:
                     possible_moves.append((number_from, number_to))
         return possible_moves
@@ -210,6 +212,21 @@ class Board:
             nine_men_board_print(self._board_template)
         elif self._number_of_men == 12:
             twelve_men_board_print(self._board_template)
+
+
+def is_someone_stuck(game, player, opponent):
+    if ((not game.is_any_move_possible(player)) and
+       (not game.is_any_move_possible(opponent))):
+        print('Draw')
+        return True
+    if not game.is_any_move_possible(player):
+        print(f'Player {opponent} wins')
+        return True
+    if not game.is_any_move_possible(opponent):
+        print(f'Player {player} wins')
+        return True
+    else:
+        return False
 
 
 if __name__ == "__main__":
