@@ -9,7 +9,8 @@ def main_game():
     gamemode = int(input())
     number_of_men = int(input("Choose number of men(3,6,9,12): "))
     while number_of_men not in [3, 6, 9, 12]:
-        number_of_men = int(input("Choose valid number of men again(3,6,9,12): "))
+        number_of_men = int(input(
+            "Choose valid number of men again(3,6,9,12): "))
     if gamemode == 1:
         player_vs_player(number_of_men)
     elif gamemode == 2:
@@ -68,12 +69,27 @@ def player_vs_player(number_of_men):
 
     # Phase two of the game (moving)
     print("Phase two of the game - moving")
+
+    # Check whether both players can move
     while game.is_p2_in_the_process():
+        if ((not game.is_any_move_possible(player)) and
+           (not game.is_any_move_possible(opponent))):
+            print('Draw')
+            return
+        if not game.is_any_move_possible(player):
+            print(f'Player {opponent} wins')
+            return
+        if not game.is_any_move_possible(opponent):
+            print(f'Player {player} wins')
+            return
+        # All players can move so let's move
         move_finished = False
         while move_finished is False:
             try:
-                position_from = int(input(f"Player {player} choose position to move from: "))
-                position_to = int(input(f"Player {player} choose position to move to: "))
+                position_from = int(input(
+                    f"Player {player} choose position to move from: "))
+                position_to = int(input(
+                    f"Player {player} choose position to move to: "))
                 game.move(player, position_from, position_to)
                 game.print_board()
                 if game.is_mill(position_to, player) is False:
@@ -98,9 +114,10 @@ def player_vs_player(number_of_men):
             except InvalidFieldError:
                 print('You can only move to an empty field try again')
             except InvalidMoveError:
-                print('You can only move to adjacent fields unless flight mode')
+                print('You can only move to adjacent fields unless flight')
         player, opponent = opponent, player
     print(f'Player {player} won')
+    return
 
 
 def player_vs_random(number_of_men):
