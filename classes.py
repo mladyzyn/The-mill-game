@@ -56,6 +56,7 @@ class Board:
     # function to check whether given player has mill on given position
     def is_mill(self, position, player):
         n1 = 0
+        position = int(position)
         player = str(player)
         if player not in ["1", "2"]:
             raise InvalidPlayerError
@@ -75,8 +76,9 @@ class Board:
 
     # fucntion to check if certain player has any non-mill fields
     def is_any_not_in_mill(self, player):
-        for spot in self._board:
-            if spot is player:
+        spots = [x for x in range(len(self._board))]
+        for spot in spots:
+            if self.check_position(spot) == player:
                 if self.is_mill(spot, player) is False:
                     return True
         return False
