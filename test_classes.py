@@ -34,10 +34,20 @@ def test_check_position():
     assert board.check_position(8) == "o"
 
 
-def test_check_position_2():
+def test_isplayer():
     board = Board(6)
-    board._board
-    pass
+    board.place_if_can(0, "1")
+    board.place_if_can(1, "2")
+    board.place_if_can(2, "1")
+    board.place_if_can(3, "2")
+    assert board.is_player(0, "1") is True
+    assert board.is_player(0, "2") is False
+    assert board.is_player(1, "1") is False
+    assert board.is_player(1, "2") is True
+    assert board.is_player(2, "1") is True
+    assert board.is_player(2, "2") is False
+    assert board.is_player(3, "1") is False
+    assert board.is_player(3, "2") is True
 
 
 def test_is_mill_empty():
@@ -98,3 +108,18 @@ def test_remove():
         board.remove(0, "1")
     board.remove(4, "1")
     assert board.check_position(4) == "o"
+
+
+def test_possible_moves_phase_1():
+    board = Board(6)
+    board.place_if_can(0, "1")
+    board.place_if_can(1, "2")
+    board.place_if_can(2, "1")
+    board.place_if_can(3, "2")
+    assert board.possible_moves_phase_one() == [4, 5, 6, 7, 8,
+                                                9, 10, 11, 12,
+                                                13, 14, 15]
+    board.place_if_can(12, "2")
+    assert board.possible_moves_phase_one() == [4, 5, 6, 7, 8,
+                                                9, 10, 11,
+                                                13, 14, 15]
