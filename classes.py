@@ -2,6 +2,7 @@ from board_early_prints import three_men_board_print, six_men_board_print
 from board_early_prints import nine_men_board_print, twelve_men_board_print
 from board_data import nine_man_board_data, six_man_board_data
 from board_data import three_man_board_data, twelve_man_board_data
+from random import choice
 
 
 class InvalidPlayerError(Exception):
@@ -221,9 +222,39 @@ class Board:
     def empty_field(self, position):
         self._board[position] = "o"
 
+    def will_be_mill(self, position, player):
+        if self.check_position(position) == "o":
+            self._board[position] = player
+            if self.is_mill(position, player):
+                self._board[position] = "o"
+                return True
+            else:
+                self._board[position] = "o"
+                return False
+
+    def ai_moves_phase_1(self, player):
+        for place in self.possible_moves_phase_one():
+            if self.will_be_mill(place, player):
+                return place
+        random_place = int(choice(self.possible_moves_phase_one()))
+        return random_place
+
+    def ai_moves_phase_2(self, player):
+        # if can make a mill with moving then use that move
+        for possible_move in self.possible_moves_phase_two(player):
+            if self.will_be_mill(possible_move[1], player):
+                return possible_move
+        # if can get out of the mill (and by doing this prepare
+        # for forming it again) then do it
+        for possible_move in self.possible_moves_phase_two(player):
+            if self.is_mill(possible_move[0], player):
+                return possible_move
+        # if none of the above then choose random move
+        rand_move = choice(self.possible_moves_phase_two(player))
+        return rand_move
+
 # method to print current board
     def print_board(self):
-        "method to print board"
         if self._number_of_men == 3:
             three_men_board_print(self._board)
         elif self._number_of_men == 6:
