@@ -199,7 +199,7 @@ class Board:
         else:
             return possible_non_mill_moves
 
-    def possible_moves_phase_two(self, player):
+    def possible_moves_phase_two_no_flight(self, player):
         possible_moves_from = []
         for number in range(len(self._board)):
             if self._board[number] == player:
@@ -212,6 +212,25 @@ class Board:
                 if {number_from, number_to} in self._adjacent:
                     possible_moves.append((number_from, number_to))
         return possible_moves
+
+    def possible_moves_phase_two_flight(self, player):
+        possible_moves_from = []
+        for number in range(len(self._board)):
+            if self._board[number] == player:
+                possible_moves_from.append(number)
+        possible_moves = []
+        for number_from in possible_moves_from:
+            number_from = int(number_from)
+            for number_to in self.possible_moves_phase_one():
+                number_to+int(number_to)
+                possible_moves.append((number_from, number_to))
+        return possible_moves
+
+    def possible_moves_phase_two(self, player):
+        if self.can_flight(player):
+            return self.possible_moves_phase_two_flight(player)
+        else:
+            return self.possible_moves_phase_two_no_flight(player)
 
     def is_any_move_possible(self, player):
         if len(self.possible_moves_phase_two(player)) > 0:
@@ -277,20 +296,62 @@ class Board:
         elif self._number_of_men == 12:
             twelve_men_board_print(self._board_template)
 
+    def pick_position_phase_1(self, player, mode):
+        if player == "1":
+            position = int(input(f"Player {player} choose position: "))
+        else:
+            if mode == 1:
+                position = int(input(f"Player {player} choose position: "))
+            elif mode == 2:
+                position = int(choice(self.possible_moves_phase_one("o")))
+                print(f'Computer picked position {position}')
+            elif mode == 3:
+                position = self.ai_moves_phase_1(player)
+                print(f'Computer picked position {position}')
+        return position
 
-def is_someone_stuck(game, player, opponent):
-    if ((not game.is_any_move_possible(player)) and
-       (not game.is_any_move_possible(opponent))):
-        print('Draw')
-        return True
-    if not game.is_any_move_possible(player):
-        print(f'Player {opponent} wins')
-        return True
-    if not game.is_any_move_possible(opponent):
-        print(f'Player {player} wins')
-        return True
-    else:
-        return False
+    def pick_positions_phase_2(self, player, mode):
+        if player == "1":
+            position_from = int(input(
+                f"Player {player} choose position to move from: "))
+            position_to = int(input(
+                f"Player {player} choose position to move to: "))
+            positions = (position_from, position_to)
+        else:
+            if mode == 1:
+                position_from = int(input(
+                    f"Player {player} choose position to move from: "))
+                position_to = int(input(
+                    f"Player {player} choose position to move to: "))
+                positions = (position_from, position_to)
+            elif mode == 2:
+                positions = choice(self.possible_moves_phase_two(player))
+                print(
+                    f'Random picked positions {positions[0]} to {positions[1]}'
+                    )
+            elif mode == 3:
+                positions = self.ai_moves_phase_2(player)
+                print(f'Ai picked positions {positions[0]} to {positions[1]}')
+        return positions
+
+    def pick_position(self, player, mode, phase):
+        if phase == 1:
+            return self.pick_position_phase_1(player, mode)
+        if phase == 2:
+            return self.pick_positions_phase_2(player, mode)
+
+    def pick_position_remove(self, player, mode):
+        if player == "1":
+            position = int(input(
+                f"Player {player} choose position to remove: "))
+        else:
+            if mode == 1:
+                position = int(input(
+                    f"Player {player} choose position to remove: "))
+            elif (mode == 2) or (mode == 3):
+                position = int(choice(self.possible_moves_removal("1")))
+                print(f"Computer picked to remove : {position}")
+        return position
 
 
 if __name__ == "__main__":
