@@ -1,6 +1,5 @@
 from classes import Board, InvalidFieldError, InvalidMoveError
 from classes import InvalidPlayerError
-from random import choice
 from help_functions import print_start_message, is_someone_stuck
 from help_functions import remove
 
@@ -18,7 +17,7 @@ def main_game():
         number_of_men = int(input(
             "Choose valid number of men again(3,6,9,12): "))
     game(number_of_men, gamemode)
-    
+
 
 def game(number_of_men, mode):
     print_start_message(number_of_men, mode)
@@ -87,6 +86,7 @@ def game(number_of_men, mode):
     winner = game.check_winner()
     print(f'Player {winner} won')
     return
+
 
 if __name__ == "__main__":
     main_game()
