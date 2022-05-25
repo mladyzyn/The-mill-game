@@ -1,5 +1,6 @@
 from classes import InvalidFieldError
 
+
 def print_start_message(number_of_men, mode):
     if mode == 1:
         enemy = "player"
@@ -24,6 +25,7 @@ def is_someone_stuck(game, player, opponent):
     else:
         return False
 
+
 def remove(game, player, opponent, mode):
     move_finished = False
     while move_finished is False:
@@ -37,4 +39,3 @@ def remove(game, player, opponent, mode):
         # If there is something wrong try again
         except InvalidFieldError:
             print("Choose valid field to remove")
-
