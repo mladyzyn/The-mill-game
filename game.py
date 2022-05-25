@@ -41,17 +41,8 @@ def game(number_of_men, mode):
                     move_finished = True
                 # If mill was formed
                 else:
-                    while move_finished is False:
-                        # Try to remove given position
-                        try:
-                            position = game.pick_position_remove(player, mode)
-                            game.remove(position, opponent)
-                            # If evverything went okay finish move and print
-                            move_finished = True
-                            game.print_board()
-                        # If there is something wrong try again
-                        except InvalidFieldError:
-                            print("Choose valid field to remove")
+                    remove(game, player, opponent, mode)
+                    move_finished = True
 
             except InvalidFieldError:
                 print("Choose an empty field")
@@ -65,7 +56,8 @@ def game(number_of_men, mode):
         player, opponent = opponent, player
 
     # Phase two of the game (moving)
-    print("Phase two of the game - moving")
+    if game.is_p2_in_the_process():
+        print("Phase two of the game - moving")
 
     # Check whether both players can move
     while game.is_p2_in_the_process():
@@ -83,17 +75,8 @@ def game(number_of_men, mode):
                     move_finished = True
                     # REMOVE SEQUENCE USED EARLIER
                 else:
-                    while move_finished is False:
-                        # Try to remove given position
-                        try:
-                            position = game.pick_position_remove(player, mode)
-                            game.remove(position, opponent)
-                            # If evverything went okay finish move and print
-                            move_finished = True
-                            game.print_board()
-                        # If there is something wrong try again
-                        except InvalidFieldError:
-                            print("Choose valid field to remove")
+                    remove(game, player, opponent, mode)
+                    move_finished = True
             except InvalidPlayerError:
                 print(f'Choose field that belongs to player {player}')
             except InvalidFieldError:
@@ -101,9 +84,9 @@ def game(number_of_men, mode):
             except InvalidMoveError:
                 print('You can only move to adjacent fields unless flight')
         player, opponent = opponent, player
-    print(f'Player {opponent} won')
+    winner = game.check_winner()
+    print(f'Player {winner} won')
     return
 
 if __name__ == "__main__":
     main_game()
-    game(6, 3)
