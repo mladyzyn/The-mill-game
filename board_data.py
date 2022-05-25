@@ -26,7 +26,8 @@ def three_man_board_data():
         {0, 4},
         {4, 8},
         {2, 4},
-        {4, 6}
+        {4, 6},
+        {3, 7}
     ]
     return doubles, triples
 
