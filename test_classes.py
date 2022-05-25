@@ -1,4 +1,5 @@
 from classes import Board, InvalidBoardError, InvalidFieldError
+from classes import InvalidMoveError
 from classes import InvalidPlayerError
 import pytest
 
@@ -110,6 +111,27 @@ def test_remove():
     assert board.check_position(4) == "o"
 
 
+def test_move():
+    board = Board(6)
+    board.place_if_can(0, "1")
+    board.place_if_can(1, "2")
+    board.place_if_can(2, "1")
+    board.place_if_can(3, "2")
+    board.place_if_can(4, "1")
+    board.place_if_can(5, "2")
+    board.place_if_can(6, "1")
+    with pytest.raises(InvalidPlayerError):
+        board.move("1", 1, 2)
+    with pytest.raises(InvalidFieldError):
+        board.move("1", 0, 1)
+    with pytest.raises(InvalidMoveError):
+        board.move("1", 0, 12)
+    board.remove(6, "1")
+    board.move("1", 0, 7)
+    assert board.check_position(0) == "o"
+    assert board.check_position(7) == "1"
+
+
 def test_possible_moves_phase_1():
     board = Board(6)
     board.place_if_can(0, "1")
@@ -123,3 +145,22 @@ def test_possible_moves_phase_1():
     assert board.possible_moves_phase_one() == [4, 5, 6, 7, 8,
                                                 9, 10, 11,
                                                 13, 14, 15]
+
+
+def test_possible_moves_phase2():
+    board = Board(3)
+    # 121
+    # 212
+    # 12
+    board.place_if_can(0, "1")
+    board.place_if_can(1, "2")
+    board.place_if_can(2, "1")
+    board.place_if_can(3, "2")
+    board.place_if_can(4, "1")
+    board.place_if_can(5, "2")
+    board.place_if_can(6, "1")
+    board.place_if_can(7, "2")
+    assert board.possible_moves_phase_two_no_flight("2") == [(5, 8), (7, 8)]
+    assert board.possible_moves_phase_two("2") == [(5, 8), (7, 8)]
+    possible_flight = [(1, 8), (3, 8), (5, 8), (7, 8)]
+    assert board.possible_moves_phase_two_flight("2") == possible_flight
