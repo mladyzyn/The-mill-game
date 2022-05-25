@@ -150,6 +150,14 @@ class Board:
             return True
         else:
             return False
+    
+    def check_winner(self):
+        if self._board.count("1") < 3:
+            return "2"
+        elif self._board.count("2") < 3:
+            return "1"
+        else:
+            pass
 
     # function to chceck whether 2 positions are adjacent
     def is_adjacent(self, position1, position2):
@@ -157,10 +165,6 @@ class Board:
             return True
         else:
             return False
-
-    # useless function
-    def check_winner(self):
-        pass
 
     # function to chcek whether position is empty or occupied by a player
     def check_position(self, position):
