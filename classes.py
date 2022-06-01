@@ -102,15 +102,15 @@ class Board:
     # allows to remove fields from the mill
     # if its the only possible way
     # else doesnt allow it
-    def remove(self, field, oponent):
-        if self.check_position(field) == oponent:
-            if not self.is_mill(field, oponent):
+    def remove(self, field, player):
+        if self.check_position(field) == player:
+            if not self.is_mill(field, player):
                 self.empty_field(field)
             else:
-                if not self.is_any_not_in_mill(oponent):
+                if not self.is_any_not_in_mill(player):
                     self.empty_field(field)
                 else:
-                    if self.is_mill(field, oponent):
+                    if self.is_mill(field, player):
                         raise InvalidFieldError
                     else:
                         self.empty_field(field)
@@ -151,16 +151,20 @@ class Board:
         else:
             return False
 
+    def check_winner(self):
+        if self._board.count("1") < 3:
+            return "2"
+        elif self._board.count("2") < 3:
+            return "1"
+        else:
+            pass
+
     # function to chceck whether 2 positions are adjacent
     def is_adjacent(self, position1, position2):
         if {position1, position2} in self._adjacent:
             return True
         else:
             return False
-
-    # useless function
-    def check_winner(self):
-        pass
 
     # function to chcek whether position is empty or occupied by a player
     def check_position(self, position):
@@ -222,7 +226,7 @@ class Board:
         for number_from in possible_moves_from:
             number_from = int(number_from)
             for number_to in self.possible_moves_phase_one():
-                number_to+int(number_to)
+                number_to = int(number_to)
                 possible_moves.append((number_from, number_to))
         return possible_moves
 
