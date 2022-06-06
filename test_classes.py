@@ -164,3 +164,67 @@ def test_possible_moves_phase2():
     assert board.possible_moves_phase_two("2") == [(5, 8), (7, 8)]
     possible_flight = [(1, 8), (3, 8), (5, 8), (7, 8)]
     assert board.possible_moves_phase_two_flight("2") == possible_flight
+
+
+def test_is_any_move_possible():
+    board = Board(6)
+    board.place_if_can(0, "1")
+    board.place_if_can(1, "2")
+    board.place_if_can(2, "1")
+    board.place_if_can(3, "2")
+    board.place_if_can(4, "1")
+    board.place_if_can(5, "2")
+    board.place_if_can(6, "1")
+    board.place_if_can(7, "2")
+    board.place_if_can(8, "1")
+    board.place_if_can(9, "2")
+    board.place_if_can(10, "1")
+    board.place_if_can(11, "2")
+    assert board.is_any_move_possible("1") is True
+    assert board.is_any_move_possible("2") is True
+    board.place_if_can(12, "2")
+    board.place_if_can(13, "2")
+    assert board.is_any_move_possible("1") is False
+    assert board.is_any_move_possible("2") is True
+
+
+def test_is_adjacent():
+    board3 = Board(3)
+    board6 = Board(6)
+    board9 = Board(9)
+    board12 = Board(12)
+    assert board3.is_adjacent(0, 1) is True
+    assert board3.is_adjacent(0, 3) is True
+    assert board3.is_adjacent(0, 4) is True
+    assert board3.is_adjacent(1, 0) is True
+    assert board3.is_adjacent(1, 4) is True
+    assert board3.is_adjacent(1, 2) is True
+    assert board3.is_adjacent(0, 5) is False
+    assert board3.is_adjacent(4, 4) is False
+
+    assert board6.is_adjacent(0, 1) is True
+    assert board6.is_adjacent(0, 3) is False
+    assert board6.is_adjacent(0, 4) is False
+    assert board6.is_adjacent(1, 0) is True
+    assert board6.is_adjacent(1, 4) is True
+    assert board6.is_adjacent(1, 2) is True
+    assert board6.is_adjacent(0, 5) is False
+    assert board6.is_adjacent(4, 4) is False
+
+    assert board9.is_adjacent(0, 1) is True
+    assert board9.is_adjacent(0, 3) is False
+    assert board9.is_adjacent(0, 4) is False
+    assert board9.is_adjacent(1, 0) is True
+    assert board9.is_adjacent(1, 4) is True
+    assert board9.is_adjacent(1, 2) is True
+    assert board9.is_adjacent(0, 5) is False
+    assert board9.is_adjacent(4, 4) is False
+
+    assert board12.is_adjacent(0, 1) is True
+    assert board12.is_adjacent(0, 3) is True
+    assert board12.is_adjacent(0, 4) is False
+    assert board12.is_adjacent(1, 0) is True
+    assert board12.is_adjacent(1, 4) is True
+    assert board12.is_adjacent(1, 2) is True
+    assert board12.is_adjacent(0, 5) is False
+    assert board12.is_adjacent(4, 4) is False
