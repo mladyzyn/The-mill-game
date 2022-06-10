@@ -147,10 +147,3 @@ def twelve_man_board_data():
     doubles += add_to_pairs
     triples += add_to_triples
     return doubles, triples
-
-
-if __name__ == "__main__":
-    data = three_man_board_data()
-    for item in data[1]:
-        if 4 in item:
-            print(item)
